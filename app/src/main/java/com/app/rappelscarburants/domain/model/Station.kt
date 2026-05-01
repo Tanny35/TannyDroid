@@ -8,9 +8,11 @@ data class Station(
     val lat: Double,
     val lon: Double,
     val prix: Map<FuelType, Double>,
+    val name: String? = null,          // Nom OSM (Carrefour, Total, BP…) — chargé à la demande
     val lastUpdate: String = "",
     val isAutoroute: Boolean = false
 ) {
+    /** Distance en km via formule de Haversine */
     fun distanceTo(lat: Double, lon: Double): Double {
         val r = 6371.0
         val dLat = Math.toRadians(lat - this.lat)
@@ -20,6 +22,9 @@ data class Station(
                 Math.sin(dLon / 2) * Math.sin(dLon / 2)
         return r * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
     }
+
+    /** Nom d'affichage : OSM si dispo, sinon adresse */
+    val displayName: String get() = name ?: adresse.ifBlank { "Station - $cp $ville" }
 }
 
 enum class FuelType(val apiName: String, val label: String, val shortLabel: String) {

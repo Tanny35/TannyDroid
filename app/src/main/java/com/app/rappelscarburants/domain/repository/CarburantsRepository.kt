@@ -9,4 +9,5 @@ interface CarburantsRepository {
     fun getCachedStations(): Flow<List<Station>>
     suspend fun refreshCache(lat: Double, lon: Double, radiusKm: Int = 5)
     fun getCheapestNearby(fuelType: FuelType, lat: Double, lon: Double): Flow<Station?>
+    suspend fun fetchStationName(stationId: String, lat: Double, lon: Double): String?
 }

@@ -64,16 +64,30 @@ class CarburantsViewModel @Inject constructor(
     private fun fetchLocation() {
         viewModelScope.launch {
             try {
-                _uiState.update { it.copy(isLoading = true) }
+                _uiState.update { it.copy(isLoading = true, error = null) }
                 val fusedClient = LocationServices.getFusedLocationProviderClient(context)
-                val location: Location? = fusedClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null).await()
+                val location: Location? = fusedClient
+                    .getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
+                    .await()
+
                 if (location != null) {
-                    _uiState.update { it.copy(userLat = location.latitude, userLon = location.longitude) }
+                    _uiState.update {
+                        it.copy(userLat = location.latitude, userLon = location.longitude)
+                    }
                     prefs.setLastLocation(location.latitude, location.longitude)
                     refreshStations(location.latitude, location.longitude)
+                } else {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            error = "Position introuvable, vérifiez le GPS"
+                        )
+                    }
                 }
             } catch (e: Exception) {
-                _uiState.update { it.copy(error = "Impossible d'obtenir la localisation", isLoading = false) }
+                _uiState.update {
+                    it.copy(isLoading = false, error = "Erreur localisation : ${e.message}")
+                }
             }
         }
     }
@@ -81,8 +95,17 @@ class CarburantsViewModel @Inject constructor(
     private suspend fun refreshStations(lat: Double, lon: Double) {
         _uiState.update { it.copy(isLoading = true, error = null) }
         carburantsRepo.getStationsNearby(lat, lon, _uiState.value.radiusKm)
-            .onFailure { _uiState.update { s -> s.copy(error = "Erreur réseau : ${it.message}", isLoading = false) } }
-            .onSuccess { _uiState.update { s -> s.copy(isLoading = false) } }
+            .onFailure { err ->
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        error = "Erreur réseau : ${err.message}. Données en cache affichées."
+                    )
+                }
+            }
+            .onSuccess {
+                _uiState.update { s -> s.copy(isLoading = false) }
+            }
     }
 
     fun selectFuel(fuel: FuelType) {
@@ -92,18 +115,28 @@ class CarburantsViewModel @Inject constructor(
         }
     }
 
-    fun selectStation(station: Station?) = _uiState.update { it.copy(selectedStation = station) }
+    fun selectStation(station: Station?) {
+        _uiState.update { it.copy(selectedStation = station) }
+        // Récupère le nom OSM en arrière-plan si pas encore connu
+        if (station != null && station.name == null) {
+            viewModelScope.launch {
+                carburantsRepo.fetchStationName(station.id, station.lat, station.lon)
+            }
+        }
+    }
+
     fun toggleSortByPrice() = _uiState.update { it.copy(sortByPrice = !it.sortByPrice) }
     fun clearError() = _uiState.update { it.copy(error = null) }
 
     fun filteredAndSortedStations(): List<Station> {
         val s = _uiState.value
         val filtered = s.stations.filter { it.prix.containsKey(s.selectedFuel) }
-        return if (s.sortByPrice) filtered.sortedBy { it.prix[s.selectedFuel] }
-        else {
-            val lat = s.userLat ?: return filtered
-            val lon = s.userLon ?: return filtered
-            filtered.sortedBy { it.distanceTo(lat, lon) }
+        return when {
+            s.sortByPrice -> filtered.sortedBy { it.prix[s.selectedFuel] }
+            s.userLat != null && s.userLon != null -> {
+                filtered.sortedBy { it.distanceTo(s.userLat, s.userLon) }
+            }
+            else -> filtered
         }
     }
 }

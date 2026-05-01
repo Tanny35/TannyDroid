@@ -1,15 +1,12 @@
 package com.app.rappelscarburants.ui.carburants
 
 import android.Manifest
-import android.graphics.Canvas
-import android.graphics.Color as AndroidColor
-import android.graphics.Paint
-import android.graphics.Rect
-import android.view.MotionEvent
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -17,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -33,6 +31,7 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.mylocation.GpsMyLocationProvider
 import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay
+import java.util.Locale
 
 @OptIn(ExperimentalPermissionsApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -49,28 +48,39 @@ fun CarburantsScreen(
     }
 
     LaunchedEffect(Unit) {
-        Configuration.getInstance().userAgentValue = context.packageName
+        Configuration.getInstance().apply {
+            userAgentValue = context.packageName
+            osmdroidBasePath = context.cacheDir
+            osmdroidTileCache = java.io.File(context.cacheDir, "osmdroid")
+        }
         if (!locationPermission.status.isGranted) locationPermission.launchPermissionRequest()
     }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(androidx.compose.ui.res.stringResource(com.app.rappelscarburants.R.string.module_carburants), fontWeight = FontWeight.Bold) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, "Retour") } },
+                title = { Text("Carte Carburants", fontWeight = FontWeight.Bold) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour") }
+                },
                 actions = {
                     IconButton(onClick = { viewModel.toggleSortByPrice() }) {
                         Icon(
-                            if (uiState.sortByPrice) Icons.Default.PriceCheck else Icons.Default.Sort,
-                            "Trier"
+                            if (uiState.sortByPrice) Icons.Default.PriceCheck else Icons.AutoMirrored.Filled.Sort,
+                            contentDescription = "Trier"
                         )
                     }
                 }
             )
         }
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding)) {
-            // Fuel type filter
+        // On utilise un Column avec des poids fixes pour éviter que la carte déborde
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)   // <-- padding du Scaffold appliqué ICI
+        ) {
+            // Filtre carburant
             FuelTypeSelector(
                 selected = uiState.selectedFuel,
                 onSelect = { viewModel.selectFuel(it) }
@@ -79,49 +89,118 @@ fun CarburantsScreen(
             if (!locationPermission.status.isGranted) {
                 LocationPermissionBanner { locationPermission.launchPermissionRequest() }
             } else {
-                // Map occupies top 55% of screen
-                Box(Modifier.fillMaxWidth().fillMaxHeight(0.55f)) {
+                // Erreur réseau
+                uiState.error?.let { err ->
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 4.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.errorContainer
+                        )
+                    ) {
+                        Row(
+                            Modifier.padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Default.Warning, null, tint = MaterialTheme.colorScheme.error)
+                            Spacer(Modifier.width(8.dp))
+                            Text(err, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                            IconButton(onClick = { viewModel.clearError() }) {
+                                Icon(Icons.Default.Close, "Fermer")
+                            }
+                        }
+                    }
+                }
+
+                val stations = viewModel.filteredAndSortedStations()
+
+                // Carte OSM — hauteur fixe avec weight pour ne PAS déborder
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(0.5f)   // 50% de l'espace disponible
+                ) {
                     OSMMapView(
-                        stations = viewModel.filteredAndSortedStations(),
+                        modifier = Modifier.fillMaxSize(),
+                        stations = stations,
                         selectedFuel = uiState.selectedFuel,
                         userLat = uiState.userLat,
                         userLon = uiState.userLon,
                         onStationClick = { viewModel.selectStation(it) }
                     )
                     if (uiState.isLoading) {
-                        CircularProgressIndicator(Modifier.align(Alignment.Center))
+                        CircularProgressIndicator(
+                            modifier = Modifier.align(Alignment.Center)
+                        )
+                    }
+                    // Badge nombre de stations
+                    if (stations.isNotEmpty()) {
+                        Surface(
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(8.dp),
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            tonalElevation = 4.dp
+                        ) {
+                            Text(
+                                "${stations.size} stations",
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
                     }
                 }
 
-                // Station list below map
-                val stations = viewModel.filteredAndSortedStations()
-                if (stations.isEmpty() && !uiState.isLoading) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text("Aucune station trouvée dans ce rayon",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                } else {
-                    LazyColumn(
-                        contentPadding = PaddingValues(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        item {
+                // Liste des stations — 50% restants
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(0.5f)
+                ) {
+                    if (stations.isEmpty() && !uiState.isLoading) {
+                        Column(
+                            Modifier.fillMaxSize(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text("⛽", fontSize = 40.sp)
+                            Spacer(Modifier.height(8.dp))
                             Text(
-                                "${stations.size} stations · trié par ${if (uiState.sortByPrice) "prix" else "distance"}",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
+                                "Chargement des stations…",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        items(stations.take(30), key = { it.id }) { station ->
-                            StationListItem(
-                                station = station,
-                                fuel = uiState.selectedFuel,
-                                userLat = uiState.userLat,
-                                userLon = uiState.userLon,
-                                isSelected = uiState.selectedStation?.id == station.id,
-                                onClick = { viewModel.selectStation(station) }
-                            )
+                    } else {
+                        LazyColumn(
+                            contentPadding = PaddingValues(
+                                start = 12.dp, end = 12.dp,
+                                top = 4.dp, bottom = 12.dp
+                            ),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            item {
+                                Text(
+                                    "${stations.size} stations · " +
+                                    if (uiState.sortByPrice) "triées par prix" else "triées par distance",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(vertical = 4.dp)
+                                )
+                            }
+                            items(stations, key = { it.id }) { station ->
+                                StationListItem(
+                                    station = station,
+                                    fuel = uiState.selectedFuel,
+                                    userLat = uiState.userLat,
+                                    userLon = uiState.userLon,
+                                    isSelected = uiState.selectedStation?.id == station.id,
+                                    onClick = { viewModel.selectStation(station) }
+                                )
+                            }
                         }
                     }
                 }
@@ -133,7 +212,7 @@ fun CarburantsScreen(
 @Composable
 private fun FuelTypeSelector(selected: FuelType, onSelect: (FuelType) -> Unit) {
     LazyRow(
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         items(FuelType.entries) { fuel ->
@@ -148,41 +227,50 @@ private fun FuelTypeSelector(selected: FuelType, onSelect: (FuelType) -> Unit) {
 
 @Composable
 private fun OSMMapView(
+    modifier: Modifier = Modifier,
     stations: List<Station>,
     selectedFuel: FuelType,
     userLat: Double?,
     userLon: Double?,
     onStationClick: (Station) -> Unit
 ) {
-    val context = LocalContext.current
-
     AndroidView(
+        modifier = modifier,
         factory = { ctx ->
             MapView(ctx).apply {
                 setTileSource(TileSourceFactory.MAPNIK)
                 setMultiTouchControls(true)
-                controller.setZoom(14.0)
+                controller.setZoom(13.0)
                 val center = if (userLat != null && userLon != null)
                     GeoPoint(userLat, userLon)
-                else GeoPoint(46.603354, 1.888334) // France center
+                else
+                    GeoPoint(46.603354, 1.888334) // Centre France
                 controller.setCenter(center)
 
-                // User location overlay
-                val myLocationOverlay = MyLocationNewOverlay(GpsMyLocationProvider(ctx), this)
+                // Overlay position utilisateur
+                val myLocationOverlay = MyLocationNewOverlay(
+                    GpsMyLocationProvider(ctx), this
+                )
                 myLocationOverlay.enableMyLocation()
                 overlays.add(myLocationOverlay)
             }
         },
         update = { mapView ->
-            // Clear existing station markers (keep MyLocation overlay)
+            // Centrer sur l'utilisateur si position dispo
+            if (userLat != null && userLon != null) {
+                mapView.controller.animateTo(GeoPoint(userLat, userLon))
+            }
+
+            // Retirer anciens marqueurs de stations (garder MyLocation)
             mapView.overlays.removeAll { it is Marker }
 
+            // Ajouter les marqueurs
             stations.forEach { station ->
                 val price = station.prix[selectedFuel] ?: return@forEach
                 val marker = Marker(mapView).apply {
                     position = GeoPoint(station.lat, station.lon)
-                    title = station.adresse
-                    snippet = "${String.format("%.3f", price)} €/L"
+                    title = station.displayName
+                    snippet = String.format(Locale.FRANCE, "%.3f €/L", price)
                     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                     setOnMarkerClickListener { _, _ ->
                         onStationClick(station)
@@ -192,8 +280,7 @@ private fun OSMMapView(
                 mapView.overlays.add(marker)
             }
             mapView.invalidate()
-        },
-        modifier = Modifier.fillMaxSize()
+        }
     )
 }
 
@@ -212,7 +299,7 @@ private fun StationListItem(
 
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isSelected)
                 MaterialTheme.colorScheme.primaryContainer
@@ -221,32 +308,46 @@ private fun StationListItem(
         )
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            // Icône autoroute ou route
+            Text(if (station.isAutoroute) "🛣️" else "⛽", fontSize = 22.sp)
+            Spacer(Modifier.width(10.dp))
+
             Column(Modifier.weight(1f)) {
-                Text(station.adresse, fontWeight = FontWeight.Medium, fontSize = 14.sp)
-                Text("${station.cp} ${station.ville}",
+                Text(
+                    station.displayName,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    "${station.cp} ${station.ville}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (station.isAutoroute) {
-                    Text("🛣️ Autoroute", style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.error)
-                }
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1
+                )
             }
+
             Column(horizontalAlignment = Alignment.End) {
                 if (price != null) {
                     Text(
-                        "${String.format("%.3f", price)} €",
+                        String.format(Locale.FRANCE, "%.3f €", price),
                         fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp,
+                        fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
                 if (distanceKm != null) {
                     Text(
-                        if (distanceKm < 1) "${(distanceKm * 1000).toInt()} m"
-                        else "${String.format("%.1f", distanceKm)} km",
+                        if (distanceKm < 1.0)
+                            "${(distanceKm * 1000).toInt()} m"
+                        else
+                            String.format(Locale.FRANCE, "%.1f km", distanceKm),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -259,17 +360,28 @@ private fun StationListItem(
 @Composable
 private fun LocationPermissionBanner(onRequest: () -> Unit) {
     Card(
-        modifier = Modifier.fillMaxWidth().padding(16.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.errorContainer
+        )
     ) {
-        Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            Modifier.padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
             Text("📍", fontSize = 40.sp)
             Spacer(Modifier.height(8.dp))
             Text("Localisation requise", fontWeight = FontWeight.Bold)
-            Text("Autorisez la localisation pour voir les stations proches",
-                style = MaterialTheme.typography.bodySmall, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                color = MaterialTheme.colorScheme.onErrorContainer)
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "Autorisez l'accès à votre position pour trouver les stations proches",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onErrorContainer,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center
+            )
             Spacer(Modifier.height(12.dp))
             Button(onClick = onRequest, shape = RoundedCornerShape(12.dp)) {
                 Text("Autoriser")
