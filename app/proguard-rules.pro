@@ -1,0 +1,3 @@
+-keep class com.app.rappelscarburants.data.remote.dto.** { *; }
+-keep class org.osmdroid.** { *; }
+-dontwarn org.osmdroid.**

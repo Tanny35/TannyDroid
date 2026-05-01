@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer Circle -->
+    <path
+        android:fillColor="#212121"
+        android:pathData="M54,54m-45,0a45,45 0,1 1,90 0a45,45 0,1 1,-90 0" />
+
+    <!-- Cloud Shape -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M75,55 C75,46.7 68.3,40 60,40 C58.9,40 57.8,40.1 56.8,40.4 C53.9,34.2 47.5,30 40,30 C30.1,30 22,38.1 22,48 C22,48.7 22,49.4 22.1,50.1 C16.4,51.6 12,56.8 12,63 C12,70.2 17.8,76 25,76 L72,76 C78.6,76 84,70.6 84,64 C84,59 80.4,55 75,55 Z" />
+
+    <!-- Simplified Brittany pattern (stripes) -->
+    <path android:fillColor="#000000" android:pathData="M22,45h62v2H22zM22,50h62v2H22zM22,55h62v2H22z" />
+
+    <!-- Circuit lines -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M40,76 v10 M54,76 v14 M68,76 v10" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,88m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0 M54,92m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0 M68,88m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+</vector>

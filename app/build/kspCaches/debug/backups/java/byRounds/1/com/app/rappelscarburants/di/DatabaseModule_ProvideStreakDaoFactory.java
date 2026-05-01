@@ -1,0 +1,46 @@
+package com.app.rappelscarburants.di;
+
+import com.app.rappelscarburants.data.local.AppDatabase;
+import com.app.rappelscarburants.data.local.dao.StreakDao;
+import dagger.internal.DaggerGenerated;
+import dagger.internal.Factory;
+import dagger.internal.Preconditions;
+import dagger.internal.QualifierMetadata;
+import dagger.internal.ScopeMetadata;
+import javax.annotation.processing.Generated;
+import javax.inject.Provider;
+
+@ScopeMetadata
+@QualifierMetadata
+@DaggerGenerated
+@Generated(
+    value = "dagger.internal.codegen.ComponentProcessor",
+    comments = "https://dagger.dev"
+)
+@SuppressWarnings({
+    "unchecked",
+    "rawtypes",
+    "KotlinInternal",
+    "KotlinInternalInJava",
+    "cast"
+})
+public final class DatabaseModule_ProvideStreakDaoFactory implements Factory<StreakDao> {
+  private final Provider<AppDatabase> dbProvider;
+
+  public DatabaseModule_ProvideStreakDaoFactory(Provider<AppDatabase> dbProvider) {
+    this.dbProvider = dbProvider;
+  }
+
+  @Override
+  public StreakDao get() {
+    return provideStreakDao(dbProvider.get());
+  }
+
+  public static DatabaseModule_ProvideStreakDaoFactory create(Provider<AppDatabase> dbProvider) {
+    return new DatabaseModule_ProvideStreakDaoFactory(dbProvider);
+  }
+
+  public static StreakDao provideStreakDao(AppDatabase db) {
+    return Preconditions.checkNotNullFromProvides(DatabaseModule.INSTANCE.provideStreakDao(db));
+  }
+}

@@ -1,0 +1,443 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.app.rappelscarburants"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:5:5-67
+11-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:5:22-64
+12    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+12-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:6:5-79
+12-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:6:22-76
+13    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+13-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:7:5-81
+13-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:7:22-78
+14    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+14-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:8:5-77
+14-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:8:22-74
+15    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+15-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:9:5-79
+15-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:9:22-76
+16    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+16-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:10:5-74
+16-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:10:22-71
+17    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+17-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:11:5-81
+17-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:11:22-78
+18    <uses-permission android:name="android.permission.READ_CALENDAR" />
+18-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:12:5-72
+18-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:12:22-69
+19    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+19-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:13:5-73
+19-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:13:22-70
+20    <uses-permission android:name="android.permission.WAKE_LOCK" />
+20-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:23:5-68
+20-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:23:22-65
+21    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+21-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:24:5-79
+21-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:24:22-76
+22    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+22-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:26:5-77
+22-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:26:22-74
+23
+24    <permission
+24-->[androidx.core:core:1.13.1] C:\Users\eronc\.gradle\caches\8.9\transforms\899f45b7e650e6e4ad5abe93a086a20e\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+25        android:name="com.app.rappelscarburants.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+25-->[androidx.core:core:1.13.1] C:\Users\eronc\.gradle\caches\8.9\transforms\899f45b7e650e6e4ad5abe93a086a20e\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+26        android:protectionLevel="signature" />
+26-->[androidx.core:core:1.13.1] C:\Users\eronc\.gradle\caches\8.9\transforms\899f45b7e650e6e4ad5abe93a086a20e\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+27
+28    <uses-permission android:name="com.app.rappelscarburants.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+28-->[androidx.core:core:1.13.1] C:\Users\eronc\.gradle\caches\8.9\transforms\899f45b7e650e6e4ad5abe93a086a20e\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+28-->[androidx.core:core:1.13.1] C:\Users\eronc\.gradle\caches\8.9\transforms\899f45b7e650e6e4ad5abe93a086a20e\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+29
+30    <supports-screens
+30-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:9:5-12:40
+31        android:anyDensity="true"
+31-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:10:9-34
+32        android:largeScreens="true"
+32-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:11:9-36
+33        android:normalScreens="true" />
+33-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:12:9-37
+34
+35    <uses-feature
+35-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:14:5-16:36
+36        android:name="android.hardware.location.network"
+36-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:15:9-57
+37        android:required="false" />
+37-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:16:9-33
+38    <uses-feature
+38-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:17:5-19:36
+39        android:name="android.hardware.location.gps"
+39-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:18:9-53
+40        android:required="false" />
+40-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:19:9-33
+41    <uses-feature
+41-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:20:5-22:36
+42        android:name="android.hardware.telephony"
+42-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:21:9-50
+43        android:required="false" />
+43-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:22:9-33
+44    <uses-feature
+44-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:23:5-25:36
+45        android:name="android.hardware.wifi"
+45-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:24:9-45
+46        android:required="false" />
+46-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\eronc\.gradle\caches\8.9\transforms\648f5526a3d227f04235bf15639f5a61\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:25:9-33
+47
+48    <application
+48-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:15:5-55:19
+49        android:name="com.app.rappelscarburants.TannydroidApp"
+49-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:16:9-38
+50        android:allowBackup="true"
+50-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:17:9-35
+51        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+51-->[androidx.core:core:1.13.1] C:\Users\eronc\.gradle\caches\8.9\transforms\899f45b7e650e6e4ad5abe93a086a20e\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+52        android:debuggable="true"
+53        android:extractNativeLibs="false"
+54        android:icon="@mipmap/ic_launcher"
+54-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:18:9-43
+55        android:label="@string/app_name"
+55-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:19:9-41
+56        android:networkSecurityConfig="@xml/network_security_config"
+56-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:24:9-69
+57        android:roundIcon="@mipmap/ic_launcher_round"
+57-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:20:9-54
+58        android:supportsRtl="true"
+58-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:21:9-35
+59        android:theme="@style/Theme.Tannydroid"
+59-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:22:9-48
+60        android:usesCleartextTraffic="false" >
+60-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:23:9-45
+61        <activity
+61-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:26:9-35:20
+62            android:name="com.app.rappelscarburants.MainActivity"
+62-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:27:13-41
+63            android:exported="true"
+63-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:28:13-36
+64            android:theme="@style/Theme.Tannydroid.SplashScreen"
+64-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:30:13-65
+65            android:windowSoftInputMode="adjustResize" >
+65-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:29:13-55
+66            <intent-filter>
+66-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:31:13-34:29
+67                <action android:name="android.intent.action.MAIN" />
+67-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:32:17-69
+67-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:32:25-66
+68
+69                <category android:name="android.intent.category.LAUNCHER" />
+69-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:33:17-77
+69-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:33:27-74
+70            </intent-filter>
+71        </activity>
+72
+73        <receiver
+73-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:37:9-39:40
+74            android:name="com.app.rappelscarburants.worker.NotificationReceiver"
+74-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:38:13-56
+75            android:exported="false" />
+75-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:39:13-37
+76        <receiver
+76-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:41:9-47:20
+77            android:name="com.app.rappelscarburants.worker.BootReceiver"
+77-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:42:13-48
+78            android:exported="true" >
+78-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:43:13-36
+79            <intent-filter>
+79-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:44:13-46:29
+80                <action android:name="android.intent.action.BOOT_COMPLETED" />
+80-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:45:17-79
+80-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:45:25-76
+81            </intent-filter>
+82        </receiver>
+83
+84        <provider
+85            android:name="androidx.startup.InitializationProvider"
+85-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:50:13-67
+86            android:authorities="com.app.rappelscarburants.androidx-startup"
+86-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:51:13-68
+87            android:exported="false" >
+87-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:52:13-37
+88            <meta-data
+88-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:34:13-36:52
+89                android:name="androidx.work.WorkManagerInitializer"
+89-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:35:17-68
+90                android:value="androidx.startup" />
+90-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:36:17-49
+91            <meta-data
+91-->[androidx.emoji2:emoji2:1.3.0] C:\Users\eronc\.gradle\caches\8.9\transforms\24bf087b8e440ea461f4f2181fbc2132\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+92                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+92-->[androidx.emoji2:emoji2:1.3.0] C:\Users\eronc\.gradle\caches\8.9\transforms\24bf087b8e440ea461f4f2181fbc2132\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+93                android:value="androidx.startup" />
+93-->[androidx.emoji2:emoji2:1.3.0] C:\Users\eronc\.gradle\caches\8.9\transforms\24bf087b8e440ea461f4f2181fbc2132\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+94            <meta-data
+94-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\eronc\.gradle\caches\8.9\transforms\89e614ca6c8b5561267ebbda62010882\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:29:13-31:52
+95                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+95-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\eronc\.gradle\caches\8.9\transforms\89e614ca6c8b5561267ebbda62010882\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:30:17-78
+96                android:value="androidx.startup" />
+96-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\eronc\.gradle\caches\8.9\transforms\89e614ca6c8b5561267ebbda62010882\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:31:17-49
+97            <meta-data
+97-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+98                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+98-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+99                android:value="androidx.startup" />
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+100        </provider>
+101
+102        <service
+102-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:39:9-45:35
+103            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+103-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:40:13-88
+104            android:directBootAware="false"
+104-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:41:13-44
+105            android:enabled="@bool/enable_system_alarm_service_default"
+105-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:42:13-72
+106            android:exported="false" />
+106-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:43:13-37
+107        <service
+107-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:46:9-52:35
+108            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+108-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:47:13-84
+109            android:directBootAware="false"
+109-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:48:13-44
+110            android:enabled="@bool/enable_system_job_service_default"
+110-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:49:13-70
+111            android:exported="true"
+111-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:50:13-36
+112            android:permission="android.permission.BIND_JOB_SERVICE" />
+112-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:51:13-69
+113        <service
+113-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:53:9-59:35
+114            android:name="androidx.work.impl.foreground.SystemForegroundService"
+114-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:54:13-81
+115            android:directBootAware="false"
+115-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:55:13-44
+116            android:enabled="@bool/enable_system_foreground_service_default"
+116-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:56:13-77
+117            android:exported="false" />
+117-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:57:13-37
+118
+119        <receiver
+119-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:61:9-66:35
+120            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+120-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:62:13-88
+121            android:directBootAware="false"
+121-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:63:13-44
+122            android:enabled="true"
+122-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:64:13-35
+123            android:exported="false" />
+123-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:65:13-37
+124        <receiver
+124-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:67:9-77:20
+125            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+125-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:68:13-106
+126            android:directBootAware="false"
+126-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:69:13-44
+127            android:enabled="false"
+127-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:70:13-36
+128            android:exported="false" >
+128-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:71:13-37
+129            <intent-filter>
+129-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:73:13-76:29
+130                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+130-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:74:17-87
+130-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:74:25-84
+131                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+131-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:75:17-90
+131-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:75:25-87
+132            </intent-filter>
+133        </receiver>
+134        <receiver
+134-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:78:9-88:20
+135            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+135-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:79:13-104
+136            android:directBootAware="false"
+136-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:80:13-44
+137            android:enabled="false"
+137-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:81:13-36
+138            android:exported="false" >
+138-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:82:13-37
+139            <intent-filter>
+139-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:84:13-87:29
+140                <action android:name="android.intent.action.BATTERY_OKAY" />
+140-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:85:17-77
+140-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:85:25-74
+141                <action android:name="android.intent.action.BATTERY_LOW" />
+141-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:86:17-76
+141-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:86:25-73
+142            </intent-filter>
+143        </receiver>
+144        <receiver
+144-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:89:9-99:20
+145            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+145-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:90:13-104
+146            android:directBootAware="false"
+146-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:91:13-44
+147            android:enabled="false"
+147-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:92:13-36
+148            android:exported="false" >
+148-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:93:13-37
+149            <intent-filter>
+149-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:95:13-98:29
+150                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+150-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:96:17-83
+150-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:96:25-80
+151                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+151-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:97:17-82
+151-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:97:25-79
+152            </intent-filter>
+153        </receiver>
+154        <receiver
+154-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:100:9-109:20
+155            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+155-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:101:13-103
+156            android:directBootAware="false"
+156-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:102:13-44
+157            android:enabled="false"
+157-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:103:13-36
+158            android:exported="false" >
+158-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:104:13-37
+159            <intent-filter>
+159-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:106:13-108:29
+160                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+160-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:107:17-79
+160-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:107:25-76
+161            </intent-filter>
+162        </receiver>
+163        <receiver
+163-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:110:9-121:20
+164            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+164-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:111:13-88
+165            android:directBootAware="false"
+165-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:112:13-44
+166            android:enabled="false"
+166-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:113:13-36
+167            android:exported="false" >
+167-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:114:13-37
+168            <intent-filter>
+168-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:116:13-120:29
+169                <action android:name="android.intent.action.BOOT_COMPLETED" />
+169-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:45:17-79
+169-->C:\Users\eronc\Documents\Projet\Tannydroid\RappelsCarburants\app\src\main\AndroidManifest.xml:45:25-76
+170                <action android:name="android.intent.action.TIME_SET" />
+170-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:118:17-73
+170-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:118:25-70
+171                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+171-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:119:17-81
+171-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:119:25-78
+172            </intent-filter>
+173        </receiver>
+174        <receiver
+174-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:122:9-131:20
+175            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+175-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:123:13-99
+176            android:directBootAware="false"
+176-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:124:13-44
+177            android:enabled="@bool/enable_system_alarm_service_default"
+177-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:125:13-72
+178            android:exported="false" >
+178-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:126:13-37
+179            <intent-filter>
+179-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:128:13-130:29
+180                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+180-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:129:17-98
+180-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:129:25-95
+181            </intent-filter>
+182        </receiver>
+183        <receiver
+183-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:132:9-142:20
+184            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+184-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:133:13-78
+185            android:directBootAware="false"
+185-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:134:13-44
+186            android:enabled="true"
+186-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:135:13-35
+187            android:exported="true"
+187-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:136:13-36
+188            android:permission="android.permission.DUMP" >
+188-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:137:13-57
+189            <intent-filter>
+189-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:139:13-141:29
+190                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+190-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:140:17-88
+190-->[androidx.work:work-runtime:2.9.1] C:\Users\eronc\.gradle\caches\8.9\transforms\d395c1838fafb8f1f20ac0b9f632ae73\transformed\work-runtime-2.9.1\AndroidManifest.xml:140:25-85
+191            </intent-filter>
+192        </receiver>
+193
+194        <activity
+194-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\eronc\.gradle\caches\8.9\transforms\28d5dd475f86efc91ea494ba56652df9\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+195            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+195-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\eronc\.gradle\caches\8.9\transforms\28d5dd475f86efc91ea494ba56652df9\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+196            android:exported="false"
+196-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\eronc\.gradle\caches\8.9\transforms\28d5dd475f86efc91ea494ba56652df9\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+197            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+197-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\eronc\.gradle\caches\8.9\transforms\28d5dd475f86efc91ea494ba56652df9\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+198
+199        <service
+199-->[androidx.room:room-runtime:2.6.1] C:\Users\eronc\.gradle\caches\8.9\transforms\6399b8c1e1359b45e6f5ee523bb68bc9\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+200            android:name="androidx.room.MultiInstanceInvalidationService"
+200-->[androidx.room:room-runtime:2.6.1] C:\Users\eronc\.gradle\caches\8.9\transforms\6399b8c1e1359b45e6f5ee523bb68bc9\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+201            android:directBootAware="true"
+201-->[androidx.room:room-runtime:2.6.1] C:\Users\eronc\.gradle\caches\8.9\transforms\6399b8c1e1359b45e6f5ee523bb68bc9\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+202            android:exported="false" />
+202-->[androidx.room:room-runtime:2.6.1] C:\Users\eronc\.gradle\caches\8.9\transforms\6399b8c1e1359b45e6f5ee523bb68bc9\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+203
+204        <activity
+204-->[androidx.compose.ui:ui-tooling-android:1.7.3] C:\Users\eronc\.gradle\caches\8.9\transforms\c67aa9688b3723ad690454b4393ff7aa\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
+205            android:name="androidx.compose.ui.tooling.PreviewActivity"
+205-->[androidx.compose.ui:ui-tooling-android:1.7.3] C:\Users\eronc\.gradle\caches\8.9\transforms\c67aa9688b3723ad690454b4393ff7aa\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
+206            android:exported="true" />
+206-->[androidx.compose.ui:ui-tooling-android:1.7.3] C:\Users\eronc\.gradle\caches\8.9\transforms\c67aa9688b3723ad690454b4393ff7aa\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
+207
+208        <meta-data
+208-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\eronc\.gradle\caches\8.9\transforms\7547040bd116da1ca2d338bfa1c79830\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+209            android:name="com.google.android.gms.version"
+209-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\eronc\.gradle\caches\8.9\transforms\7547040bd116da1ca2d338bfa1c79830\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+210            android:value="@integer/google_play_services_version" />
+210-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\eronc\.gradle\caches\8.9\transforms\7547040bd116da1ca2d338bfa1c79830\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+211
+212        <receiver
+212-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+213            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+213-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+214            android:directBootAware="false"
+214-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+215            android:enabled="true"
+215-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+216            android:exported="true"
+216-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+217            android:permission="android.permission.DUMP" >
+217-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+218            <intent-filter>
+218-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+219                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+219-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+219-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+220            </intent-filter>
+221            <intent-filter>
+221-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+222                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+222-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+222-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+223            </intent-filter>
+224            <intent-filter>
+224-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+225                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+225-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+225-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+226            </intent-filter>
+227            <intent-filter>
+227-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+228                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+228-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+228-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\eronc\.gradle\caches\8.9\transforms\41aa50c731a95a36561aa354eb3e003b\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+229            </intent-filter>
+230        </receiver>
+231    </application>
+232
+233</manifest>
