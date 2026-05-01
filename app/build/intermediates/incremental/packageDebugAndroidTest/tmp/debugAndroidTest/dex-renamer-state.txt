@@ -1,4 +1,0 @@
-#Tue Apr 28 19:10:01 CEST 2026
-base.0=C\:\\Users\\eronc\\Documents\\Projet\\Tannydroid\\RappelsCarburants\\app\\build\\intermediates\\dex\\debugAndroidTest\\mergeProjectDexDebugAndroidTest\\0\\classes.dex
-path.0=0/classes.dex
-renamed.0=classes.dex
